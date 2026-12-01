@@ -119,6 +119,23 @@ just help
 
 6. **Repeat for part 2!**
 
+## Sharing Code Between Days
+
+Shared helpers live in `lib/<lang>/`, one library per language:
+
+- **Kotlin**: `lib/kotlin` (package `aoc`: input reading, `ints()`, `blocks()`, `Grid`, `Point`, `runDay`, ...).
+  All Kotlin days are modules of a single Gradle build at the repo root; `settings.gradle.kts`
+  auto-discovers `<year>/day-XX/kotlin`, and every day depends on `:aoc-lib`.
+  Add a helper once, `import aoc.*` in any day.
+- **Python / Rust** (when you get to them): create `lib/python` / `lib/rust` and make the
+  language template depend on it (uv workspace / Cargo workspace path dependency).
+
+```bash
+just create 2026 day-01 kotlin
+just run 2026 day-01 kotlin 1
+just test-all 2026 day-01 kotlin
+```
+
 ## Adding a New Language
 
 To add support for a new language (e.g., Java):

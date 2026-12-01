@@ -5,5 +5,10 @@ __pycache__/
 .pytest_cache/
 .venv/
 
+# kotlin / gradle
+.gradle/
+.kotlin/
+build/
+
 # macOS
 .DS_Store
